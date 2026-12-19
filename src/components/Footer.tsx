@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
               <div className="relative h-16 w-52 overflow-hidden">
                 <img
                   loading="lazy"
-                  src="/brand/vyor-logo.webp"
+                  src={`${import.meta.env.BASE_URL}brand/vyor-logo.webp`}
                   width={640}
                   height={349}
                   decoding="async"

@@ -18,9 +18,9 @@ import {
 
 // Preview images for the three core services (captured from our live demos)
 const serviceImages: Record<string, { src: string; alt: string }> = {
-  "2d-design": { src: "/work/svc-2d-design.webp", alt: "Example 2D brand website layout with product page" },
-  "3d-development": { src: "/work/svc-3d-development.webp", alt: "Interactive 3D drone model rendered in the browser" },
-  ecommerce: { src: "/work/svc-ecommerce.webp", alt: "Online store page with live product configurator and pricing" },
+  "2d-design": { src: `${import.meta.env.BASE_URL}work/svc-2d-design.webp`, alt: "Example 2D brand website layout with product page" },
+  "3d-development": { src: `${import.meta.env.BASE_URL}work/svc-3d-development.webp`, alt: "Interactive 3D drone model rendered in the browser" },
+  ecommerce: { src: `${import.meta.env.BASE_URL}work/svc-ecommerce.webp`, alt: "Online store page with live product configurator and pricing" },
 };
 
 const getIcon = (iconName: string) => {

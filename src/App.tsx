@@ -147,7 +147,7 @@ export function App() {
   return (
     <HelmetProvider>
       <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <SunlightBackdrop />
         <div className="min-h-screen text-white flex flex-col justify-between selection:bg-white/20 selection:text-white relative z-[1]">
           <a

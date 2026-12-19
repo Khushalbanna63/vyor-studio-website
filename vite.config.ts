@@ -3,7 +3,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/',
+  // GitHub Pages project site lives under /vyor-studio-website/; local dev stays at /
+  base: process.env.GITHUB_PAGES ? '/vyor-studio-website/' : '/',
   plugins: [react()],
   build: {
     outDir: 'dist',

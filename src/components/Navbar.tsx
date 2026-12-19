@@ -84,7 +84,7 @@ export const Navbar: React.FC = () => {
             className="pointer-events-auto relative h-12 w-36 sm:w-44 overflow-hidden transition-transform hover:scale-[1.03] active:scale-95"
           >
             <img
-              src="/brand/vyor-logo.webp"
+              src={`${import.meta.env.BASE_URL}brand/vyor-logo.webp`}
               width={640}
               height={349}
               decoding="async"

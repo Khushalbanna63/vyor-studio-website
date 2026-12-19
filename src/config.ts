@@ -119,12 +119,12 @@ export const siteConfig = {
 
   // Background videos. They currently stream from an external CDN you don't control.
   // Download both files, put them in public/media/ with these names, then change
-  // these two lines to "/media/hero-bloom.mp4" and "/media/contact-loop.mp4".
+  // these two lines to `${import.meta.env.BASE_URL}media/hero-bloom.mp4` and `${import.meta.env.BASE_URL}media/contact-loop.mp4`.
   media: {
     heroVideo:
-      "/media/hero-bloom.mp4",
+      `${import.meta.env.BASE_URL}media/hero-bloom.mp4`,
     contactVideo:
-      "/media/contact-loop.mp4",
+      `${import.meta.env.BASE_URL}media/contact-loop.mp4`,
   },
 
   // Pricing & Currency
@@ -309,7 +309,7 @@ export const siteConfig = {
   demos: [
     {
       slug: "aura-botanicals",
-      image: "/work/aura-botanicals.webp",
+      image: `${import.meta.env.BASE_URL}work/aura-botanicals.webp`,
       title: "Aura Botanicals",
       industry: "D2C Skincare",
       category: "3D Mix",
@@ -321,7 +321,7 @@ export const siteConfig = {
     },
     {
       slug: "zora-fine-jewels",
-      image: "/work/zora-fine-jewels.webp",
+      image: `${import.meta.env.BASE_URL}work/zora-fine-jewels.webp`,
       title: "Zora Fine Jewels",
       industry: "Luxury Jewellery",
       category: "3D Mix",
@@ -333,7 +333,7 @@ export const siteConfig = {
     },
     {
       slug: "meridian-living",
-      image: "/work/meridian-living.webp",
+      image: `${import.meta.env.BASE_URL}work/meridian-living.webp`,
       title: "Meridian Living",
       industry: "Luxury Real Estate",
       category: "Custom",
@@ -345,7 +345,7 @@ export const siteConfig = {
     },
     {
       slug: "vayu-aerodynamics",
-      image: "/work/vayu-aerodynamics.webp",
+      image: `${import.meta.env.BASE_URL}work/vayu-aerodynamics.webp`,
       title: "Vayu Aerodynamics",
       industry: "Aerospace & Drones",
       category: "Custom",
