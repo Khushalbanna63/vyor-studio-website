@@ -1,0 +1,2 @@
+# SPA fallback for Netlify / Cloudflare Pages: every route serves the app
+/*    /index.html   200

@@ -1,0 +1,45 @@
+{
+  "name": "vyor-studio-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "node server.js",
+    "serve": "vite preview",
+    "check:launch": "node scripts/prelaunch-check.mjs",
+    "build": "tsc -b && vite build",
+    "build:check": "node scripts/prelaunch-check.mjs && tsc -b && vite build",
+    "build:preview": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "audit:deps": "npm audit --omit=dev",
+    "package:hostinger": "npm run build && node scripts/package-hostinger.mjs"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.6.1",
+    "framer-motion": "^13.4.3",
+    "postcss": "^8.5.28",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-helmet-async": "^3.0.0",
+    "react-router-dom": "^7.18.4",
+    "tailwindcss": "^3.4.19",
+    "three": "^0.186.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "cross-env": "^10.1.0",
+    "oxlint": "^1.81.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

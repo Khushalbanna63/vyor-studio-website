@@ -1,0 +1,652 @@
+/* ==================================================================
+   Light UI: shared look for Services, Work, Process and About.
+   Warm light greys + white cards, with deep ink (near-black) blocks
+   and buttons for contrast. Matches the pricing section.
+   ================================================================== */
+
+.lu-page {
+  --lu-bg: #eeecea;
+  --lu-tray: #e4e2e0;
+  --lu-soft: #f4f3f1;
+  --lu-card: #ffffff;
+  --lu-ink: #151413;
+  --lu-ink-2: #1f1d1b;
+  --lu-title: #2b2b2b;
+  --lu-heading: #3a3a3a;
+  --lu-body: #555555;
+  --lu-muted: #8f8f8f;
+  --lu-line: #e6e6e6;
+  --lu-line-2: #d9d6d2;
+  --lu-dot: #c9c9c9;
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  background-color: var(--lu-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--lu-body);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.lu-page,
+.lu-page *,
+.lu-page *::before,
+.lu-page *::after {
+  box-sizing: border-box;
+}
+.lu-page ::selection {
+  background: rgba(0, 0, 0, 0.12);
+  color: inherit;
+}
+.lu-page :focus-visible {
+  outline: 2px solid var(--lu-ink);
+  outline-offset: 3px;
+}
+
+.lu-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.lu-wrap-narrow {
+  max-width: 880px;
+}
+
+/* ---------------- Hero ---------------- */
+.lu-hero {
+  padding: 150px 24px 64px;
+  text-align: center;
+}
+.lu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid #dddad6;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+.lu-eyebrow-mark {
+  font-size: 11px;
+  color: #a9a9a9;
+}
+.lu-h1 {
+  margin: 0 auto;
+  max-width: 900px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 6.6vw, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--lu-heading);
+}
+.lu-h1 em,
+.lu-h2 em,
+.lu-h3-serif em {
+  font-style: italic;
+}
+.lu-lede {
+  margin: 18px auto 0;
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--lu-muted);
+}
+
+/* ---------------- Section headings ---------------- */
+.lu-section {
+  padding-top: 72px;
+}
+.lu-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.lu-section-head.is-center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.lu-kicker {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lu-muted);
+}
+.lu-h2 {
+  margin: 8px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--lu-heading);
+}
+.lu-section-note {
+  max-width: 420px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--lu-muted);
+}
+
+/* ---------------- Trays & cards ---------------- */
+.lu-tray {
+  display: grid;
+  gap: 18px;
+  padding: 14px;
+  border-radius: 28px;
+  background: var(--lu-tray);
+}
+.lu-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lu-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lu-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lu-cell {
+  display: flex;
+  min-width: 0;
+}
+.lu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--lu-card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  color: var(--lu-body);
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.lu-card.is-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+.lu-dot {
+  position: absolute;
+  z-index: 3;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lu-dot);
+}
+.lu-dot-tl { top: 11px; left: 11px; }
+.lu-dot-tr { top: 11px; right: 11px; }
+.lu-dot-bl { bottom: 11px; left: 11px; }
+.lu-dot-br { bottom: 11px; right: 11px; }
+
+.lu-divider {
+  height: 1px;
+  margin: 20px 0;
+  border: 0;
+  background: var(--lu-line);
+}
+
+.lu-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--lu-title);
+}
+.lu-h3-serif {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  color: var(--lu-heading);
+}
+.lu-text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--lu-body);
+}
+.lu-small {
+  font-size: 13px;
+  color: var(--lu-muted);
+}
+.lu-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--lu-muted);
+}
+
+/* dark square icon badge */
+.lu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--lu-ink);
+  color: #fff;
+  transition: transform 0.25s ease;
+}
+.lu-card:hover .lu-icon {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.lu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lu-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--lu-soft);
+  border: 1px solid var(--lu-line);
+  font-size: 11.5px;
+  color: #6b6b6b;
+}
+.lu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--lu-soft);
+  border: 1px solid var(--lu-line);
+  font-size: 12px;
+  color: #6b6b6b;
+}
+.lu-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.18);
+}
+
+.lu-sparkle-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lu-sparkle-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--lu-body);
+}
+.lu-sparkle {
+  width: 11px;
+  height: 11px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  color: #b9b9b9;
+}
+
+/* card image (top of card, full-bleed) */
+.lu-media {
+  position: relative;
+  margin: -28px -28px 24px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: var(--lu-ink);
+}
+.lu-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lu-card:hover .lu-media img {
+  transform: scale(1.04);
+}
+
+/* ---------------- Buttons ---------------- */
+.lu-btn,
+.lu-btn-light,
+.lu-btn-ghost,
+.lu-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.lu-btn:hover,
+.lu-btn-light:hover,
+.lu-btn-ghost:hover,
+.lu-btn-outline:hover {
+  transform: scale(1.03);
+}
+.lu-btn:active,
+.lu-btn-light:active,
+.lu-btn-ghost:active,
+.lu-btn-outline:active {
+  transform: scale(0.98);
+}
+.lu-btn { background: var(--lu-ink); color: #fff; border: 1px solid var(--lu-ink); }
+.lu-btn:hover { background: #2a2826; }
+.lu-btn-outline { background: transparent; color: var(--lu-title); border: 1px solid var(--lu-line-2); }
+.lu-btn-outline:hover { border-color: var(--lu-title); }
+.lu-btn-light { background: #fff; color: var(--lu-ink); border: 1px solid #fff; }
+.lu-btn-light:hover { background: #ecebe9; }
+.lu-btn-ghost { background: rgba(255, 255, 255, 0.04); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
+.lu-btn-ghost:hover { border-color: rgba(255, 255, 255, 0.6); }
+
+.lu-round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--lu-ink);
+  color: #fff;
+  transition: transform 0.25s ease;
+}
+.lu-card:hover .lu-round-btn {
+  transform: rotate(45deg) scale(1.06);
+}
+
+/* ---------------- Dark ink blocks (contrast) ---------------- */
+.lu-dark {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+    var(--lu-ink);
+  color: rgba(255, 255, 255, 0.72);
+}
+.lu-dark .lu-kicker { color: rgba(255, 255, 255, 0.45); }
+.lu-dark .lu-h2,
+.lu-dark .lu-h3-serif,
+.lu-dark .lu-title { color: #fff; }
+.lu-dark .lu-text { color: rgba(255, 255, 255, 0.72); }
+.lu-dark .lu-divider { background: rgba(255, 255, 255, 0.1); }
+.lu-dark .lu-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lu-cta {
+  margin-top: 72px;
+  padding: 48px;
+  min-height: 280px;
+}
+.lu-cta-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+.lu-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.lu-cta .pk-landscape {
+  width: 360px;
+  opacity: 0.95;
+}
+
+/* ---------------- Segmented filter (Work) ---------------- */
+.lu-segment {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e7e5e2;
+}
+.lu-segment-btn {
+  position: relative;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  color: #7d7d7d;
+  cursor: pointer;
+}
+.lu-segment-btn.is-active { color: var(--lu-title); }
+.lu-segment-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.lu-segment-btn span { position: relative; z-index: 1; }
+
+/* ---------------- Process timeline ---------------- */
+.lu-timeline {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  padding-left: 64px;
+}
+.lu-timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 21px;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, var(--lu-line-2) 0 6px, transparent 6px 12px);
+}
+.lu-step {
+  position: relative;
+}
+.lu-step-node {
+  position: absolute;
+  top: 28px;
+  left: -64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--lu-ink);
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  box-shadow: 0 0 0 6px var(--lu-bg);
+}
+.lu-step-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lu-deliverables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+/* ---------------- About ---------------- */
+.lu-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.lu-story-dark {
+  padding: 44px;
+}
+.lu-quote {
+  margin: 18px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.22;
+  color: #fff;
+}
+.lu-quote em { font-style: italic; color: rgba(255, 255, 255, 0.7); }
+.lu-story-light p { margin: 0 0 14px; }
+.lu-story-light p:last-of-type { margin-bottom: 0; }
+.lu-stat-value {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--lu-heading);
+}
+.lu-stat-card.is-ink {
+  background: var(--lu-ink);
+  color: rgba(255, 255, 255, 0.7);
+}
+.lu-stat-card.is-ink .lu-stat-value,
+.lu-stat-card.is-ink .lu-title { color: #fff; }
+.lu-stat-card.is-ink .lu-small { color: rgba(255, 255, 255, 0.5); }
+.lu-stat-card.is-ink .lu-dot { background: rgba(255, 255, 255, 0.25); }
+
+/* ---------------- Work demo cards ---------------- */
+.lu-demo-media {
+  position: relative;
+  margin: -28px -28px 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+}
+.lu-demo-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lu-card:hover .lu-demo-media > img { transform: scale(1.04); }
+.lu-demo-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 9, 8, 0.88) 0%, rgba(10, 9, 8, 0.1) 55%, rgba(10, 9, 8, 0.35) 100%);
+}
+.lu-demo-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lu-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--lu-ink);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lu-demo-industry {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+}
+.lu-demo-title {
+  position: relative;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(30px, 3.6vw, 42px);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.lu-demo-feats {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.lu-demo-feats span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11.5px;
+}
+.lu-demo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1023px) {
+  .lu-grid-3, .lu-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lu-story { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .lu-hero { padding: 120px 16px 48px; }
+  .lu-wrap { padding: 0 12px; }
+  .lu-grid-2, .lu-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .lu-grid-4 { gap: 10px; padding: 10px; }
+  .lu-tray { padding: 10px; border-radius: 24px; }
+  .lu-card { padding: 24px 20px; }
+  .lu-media, .lu-demo-media { margin: -24px -20px 20px; }
+  .lu-demo-media { margin-bottom: 0; padding: 16px; }
+  .lu-cta { padding: 32px 22px 170px; margin-top: 56px; }
+  .lu-cta .pk-landscape { width: 260px; }
+  .lu-story-dark { padding: 30px 22px; }
+  .lu-timeline { padding-left: 0; }
+  .lu-timeline::before { display: none; }
+  .lu-step-node { position: static; margin-bottom: 12px; box-shadow: none; }
+  .lu-deliverables { grid-template-columns: minmax(0, 1fr); }
+  .lu-section { padding-top: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lu-card, .lu-icon, .lu-round-btn, .lu-media img, .lu-demo-media > img,
+  .lu-btn, .lu-btn-light, .lu-btn-ghost, .lu-btn-outline {
+    transition: none;
+  }
+}
+
+/* Floating navbar sits on a light background on these pages: tint its glass dark */
+html.pk-light-page header .liquid-glass {
+  background: rgba(22, 18, 14, 0.82);
+}

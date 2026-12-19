@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #120e0a;
+    overflow-x: clip;
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  body {
+    background: #120e0a;
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.7);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+
+  /* Custom scrollbar for dark cinematic aesthetic */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* Liquid Glass Morphism Utility Classes */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.035);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-strong {
+  background: rgba(255, 255, 255, 0.04);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.2) 80%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-bright {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 60%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 0 24px rgba(255, 255, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-bright::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.25) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Natural sunlight backdrop (see SunlightBackdrop.tsx)
+   ------------------------------------------------------------------ */
+.sunlight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
+  background: linear-gradient(180deg, #1c150e 0%, #140f0b 45%, #110d0a 100%);
+}
+.sunlight-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 8% 0%, rgba(150, 185, 255, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 110%, rgba(255, 170, 90, 0.08) 0%, transparent 70%);
+}
+.sunlight-glow {
+  position: absolute;
+  top: -35vh;
+  right: -20vw;
+  width: 95vw;
+  height: 95vw;
+  max-width: 1400px;
+  max-height: 1400px;
+  border-radius: 9999px;
+  background: radial-gradient(circle,
+    rgba(255, 236, 196, 0.38) 0%,
+    rgba(255, 205, 140, 0.20) 18%,
+    rgba(255, 170, 90, 0.09) 40%,
+    rgba(255, 150, 70, 0) 68%);
+  /* Static on purpose: an animated layer behind the glass cards forced every
+     backdrop-filter blur to be recomputed each frame (the main source of scroll jank). */
+}
+.sunlight-rays {
+  position: absolute;
+  top: -30vh;
+  right: -25vw;
+  width: 170vw;
+  height: 170vh;
+  transform-origin: 85% 12%;
+  background: repeating-conic-gradient(
+    from 188deg at 85% 12%,
+    rgba(255, 222, 170, 0.075) 0deg 2.2deg,
+    rgba(255, 222, 170, 0) 2.2deg 7deg,
+    rgba(255, 210, 150, 0.05) 7deg 8.4deg,
+    rgba(255, 210, 150, 0) 8.4deg 13deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 85% 12%, #000 0%, rgba(0,0,0,0.5) 40%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 85% 12%, #000 0%, rgba(0,0,0,0.5) 40%, transparent 75%);
+  transform: rotate(-1deg);
+}
+.sunlight-bounce {
+  position: absolute;
+  left: -10vw;
+  right: -10vw;
+  bottom: -30vh;
+  height: 60vh;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 180, 110, 0.10) 0%, transparent 65%);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Inner-page hero colour field (see PageHero.tsx). Transform-only
+   animations so scrolling stays smooth.
+   ------------------------------------------------------------------ */
+.page-hero .ph-drift-a,
+.page-hero .ph-drift-b,
+.page-hero .ph-drift-c,
+.page-hero .ph-rays {
+  will-change: transform;
+}
+.page-hero .ph-drift-a { animation: ph-drift-a 18s ease-in-out infinite alternate; }
+.page-hero .ph-drift-b { animation: ph-drift-b 22s ease-in-out infinite alternate; }
+.page-hero .ph-drift-c { animation: ph-drift-c 26s ease-in-out infinite alternate; }
+.page-hero .ph-rays { transform-origin: 82% 18%; animation: ph-rays 30s ease-in-out infinite alternate; }
+@keyframes ph-drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-4%,3%,0) scale(1.08); } }
+@keyframes ph-drift-b { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(6%,-4%,0) scale(1.1); } }
+@keyframes ph-drift-c { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-5%,-3%,0) scale(0.95); } }
+@keyframes ph-rays { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* Warm gold gradient text for key numbers (prices, stats, step numbers) */
+.text-gold {
+  background: linear-gradient(135deg, #fff1cf 0%, #f6c877 45%, #e89a55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* italic serif glyphs overhang their box; pad so gradient isn't clipped */
+  padding-right: 0.08em;
+}
+
+/* Route loader only appears if a page chunk takes longer than ~250ms, so fast
+   navigations never flash a spinner. */
+.route-loader {
+  opacity: 0;
+  animation: route-loader-in 0.3s ease-out 0.25s forwards;
+}
+@keyframes route-loader-in { to { opacity: 1; } }
+
+/* ------------------------------------------------------------------
+   Phone performance: the giant animated light rays and heavy glass blurs
+   are the most expensive layers while scrolling. On small screens keep the
+   same look but static, with lighter blur radii.
+   ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  .sunlight-rays { width: 140vw; height: 120vh; }
+  .liquid-glass-strong { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .liquid-glass-bright { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .page-hero .ph-drift-a,
+  .page-hero .ph-drift-b,
+  .page-hero .ph-drift-c,
+  .page-hero .ph-rays {
+    animation-duration: 40s;
+  }
+}
+
+/* Smooth-scroll only for in-page anchor jumps; never fight route changes. */
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
+}
+
+/* Snappier taps on phones (no 300ms delay, no grey flash) */
+a, button, [role="button"], input, select, textarea, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
